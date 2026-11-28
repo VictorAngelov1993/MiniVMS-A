@@ -82,7 +82,7 @@ public class JobSeekerController {
         model.addAttribute("jobPosting", jobPosting);
         model.addAttribute("jobPostingId", jobPostingId);
 
-        return "/supplier/submit-job-seeker";
+        return "supplier/submit-job-seeker";
 
     }
 

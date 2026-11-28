@@ -73,7 +73,7 @@ public class WorkOrderController {
             return "redirect:/buyer/workorders";
         } catch (Exception exception) {
             model.addAttribute("errorMessage", exception.getMessage());
-            return "/buyer/workorders";
+            return "buyer/workorders";
         }
     }
     @PreAuthorize("@buyerWorkItemSecurity.isOwned(#id, authentication.principal.uuid)")
