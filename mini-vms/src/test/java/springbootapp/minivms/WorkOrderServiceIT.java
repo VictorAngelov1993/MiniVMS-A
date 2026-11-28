@@ -4,6 +4,8 @@ import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import springbootapp.minivms.model.entities.enums.JobPostingStatus;
 import springbootapp.minivms.model.entities.enums.WorkOrderStatus;
 import springbootapp.minivms.model.entities.persons.Buyer;
 import springbootapp.minivms.model.entities.persons.Supplier;
@@ -15,8 +17,10 @@ import springbootapp.minivms.repositories.personrepositories.SupplierRepository;
 import springbootapp.minivms.repositories.workitems.JobPostingRepository;
 import springbootapp.minivms.repositories.workitems.JobSeekerRepository;
 import springbootapp.minivms.repositories.workitems.WorkOrderRepository;
+import springbootapp.minivms.services.workitemsservices.PaymentExportService;
 import springbootapp.minivms.services.workitemsservices.WorkOrderService;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -38,6 +42,8 @@ public class WorkOrderServiceIT {
     private JobPostingRepository jobPostingRepository;
     @Autowired
     private BuyerRepository buyerRepository;
+    @MockitoBean
+    private PaymentExportService paymentExportService;
 
 
 
@@ -93,6 +99,8 @@ public class WorkOrderServiceIT {
         jobSeeker.setJobSeekerId("JS-999");
         jobSeeker.setFirstName("JSFirstName");
         jobSeeker.setLastName("JSLastName");
+        jobSeeker.setEmail("js999@example.com");
+        jobSeeker.setPhoneNumber("+359888123456");
         jobSeeker.setSupplier(supplier);
         return jobSeeker;
     }
@@ -102,6 +110,9 @@ public class WorkOrderServiceIT {
         jobPosting.setJobPostingId("JP-999");
         jobPosting.setStartDate(LocalDate.now().minusDays(1));
         jobPosting.setEndDate(LocalDate.now().plusDays(30));
+        jobPosting.setStatus(JobPostingStatus.OPEN);
+        jobPosting.setPayRate(new BigDecimal("11"));
+        jobPosting.setTitle("JobPosting999");
         jobPosting.setBuyer(buyer);
         return jobPosting;
     }
@@ -115,6 +126,7 @@ public class WorkOrderServiceIT {
         workOrder.setEndDate(jobPosting.getEndDate());
         workOrder.setSupplier(supplier);
         workOrder.setStatus(WorkOrderStatus.ACTIVE);
+        workOrder.setPayRate(new BigDecimal("11"));
         return workOrder;
     }
 

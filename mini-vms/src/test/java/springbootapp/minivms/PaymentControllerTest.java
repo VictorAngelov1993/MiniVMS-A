@@ -19,6 +19,8 @@ import springbootapp.minivms.model.dto.paymentdto.BudgetResponseDto;
 import springbootapp.minivms.model.dto.persondto.LoggedUserDto;
 import springbootapp.minivms.model.entities.enums.Role;
 import springbootapp.minivms.services.personservices.BuyerService;
+import springbootapp.minivms.services.workitemsservices.PaymentExportService;
+
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
@@ -47,6 +49,9 @@ public class PaymentControllerTest {
 
     @MockitoBean
     private BuyerService buyerService;
+
+    @MockitoBean
+    private PaymentExportService paymentExportService;
 
     @AfterEach
     void clearSecurityContext() {
