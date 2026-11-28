@@ -7,7 +7,7 @@ import springbootapp.minivms.model.dto.paymentdto.*;
 
 import java.util.UUID;
 
-@FeignClient(name = "payment-service", url = "http://localhost:8081", configuration = FeignSecurityConfig.class)
+@FeignClient(name = "payment-service", url = "${app.payment-service.url:http://localhost:8081}", configuration = FeignSecurityConfig.class)
 
 public interface PaymentFeignClient {
 
