@@ -87,7 +87,7 @@ public class WorkOrderController {
 
         return "buyer/workorder-details";
     }
-    @PreAuthorize("@buyerWorkItemSecurity.isOwned(#id, authentication.principal.uuid)")
+    @PreAuthorize("@buyerWorkItemSecurity.isOwned(#workOrderId, authentication.principal.uuid)")
     @PostMapping("buyer/workorders/{id}/close")
     public String closeWorkOrder(@PathVariable("id") String workOrderId) {
         this.workOrderService.closeWorkOrderByWorkOrderId(workOrderId);
