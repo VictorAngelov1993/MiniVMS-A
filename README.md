@@ -15,13 +15,22 @@ The repository is structured as a multi-service application communicating over a
 
 ## 🛠️ Tech Stack
 
-- **Backend (Core & Microservice):** Java (17+ / 21), Spring Boot, Spring Data JPA, Spring Security, Spring Events, Aspect-Oriented Programming (AOP), Spring Cloud OpenFeign, REST APIs, JWT (Authentication & Service-to-Service Authorization), PDF Export
+- **Backend (Core & Microservice):** Java (17+ / 21), Spring Boot, Spring Data JPA, Spring Security, Spring Events, Spring Scheduling (`@Scheduled`), Aspect-Oriented Programming (AOP), Spring Cloud OpenFeign, REST APIs, JWT (Authentication & Service-to-Service Authorization), PDF Export
 - **External Integrations:** Frankfurter API (`api.frankfurter.dev`) for live reference currency exchange rates
 - **Frontend:** Thymeleaf, HTML5, CSS3
 - **Database:** MySQL
 - **Build & Containerization:** Maven, Docker
 
 ---
+
+## ⏰ Scheduled Tasks
+
+`mini-vms` runs background `@Scheduled` jobs to keep work orders and buyer invoice reminders up to date:
+
+| Scheduler Class | Schedule | What It Does |
+| :--- | :--- | :--- |
+| **`WorkOrderScheduler`** (`closeExpiredWorkOrders`) | Daily at midnight (`cron = "0 0 0 * * *"`) | Closes work orders whose end date has passed via `WorkOrderService.closeExpiredWorkOrders()`. |
+| **`ApprovedTimeSheetReminderScheduler`** (`checkApprovedTimesheetsForAllBuyers`) | On startup (`initialDelay = 0`) and every hour (`fixedRate = 3,600,000 ms`) | Refreshes and tracks each buyer's count of approved time sheets awaiting invoicing (`uninvoicedApprovedCounts`), with on-demand refresh support (`refreshForBuyer` / `refreshForBuyerUuid`). |
 
 ## 👥 User Roles & Responsibilities
 
